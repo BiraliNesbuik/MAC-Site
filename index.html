@@ -504,6 +504,44 @@
     <!-- Products End -->
 
 
+    <!-- Duyurular Start -->
+    <section class="container-fluid pt-5">
+        <div class="text-center mb-4">
+            <h2 class="section-title px-5"><span class="px-2">Duyurular ve Kampanyalar</span></h2>
+        </div>
+
+        <!-- Duyuru kartları JS ile buraya doldurulacak -->
+        <div class="row px-xl-5" id="duyuru-listesi"></div>
+
+        <div class="text-center mb-4">
+            <a href="duyurular.html" class="btn btn-dark px-4">Daha Fazla</a>
+        </div>
+    </section>
+    <!-- Duyurular End -->
+
+
+    <!-- Duyuru Modalı (tek modal, içi JS ile doldurulacak) -->
+    <div class="modal fade" id="duyuruModal" tabindex="-1" role="dialog" aria-labelledby="duyuruModalBaslik"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="duyuruModalBaslik"></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-3" id="duyuruModalTarih"></p>
+                    <p id="duyuruModalIcerik"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
 
     <!-- Footer Start -->
@@ -612,6 +650,10 @@
     <!-- Contact Javascript File -->
     <script src="mail/jqBootstrapValidation.min.js"></script>
     <script src="mail/contact.js"></script>
+
+    <!-- MAÇ verisi -->
+    <script src="js/duyuru_veri.js"></script>
+    <script src="js/anasayfa.js"></script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
