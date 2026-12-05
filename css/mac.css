@@ -257,6 +257,15 @@
     }
 }
 
+/* Telefonda: 3 sırt dar ekrana sığsın diye yazı ve boşluk küçülür */
+@media (max-width: 575.98px) {
+    .sirt {
+        min-height: 64px;
+        padding: 10px 6px 10px 24px;
+        font-size: 1rem;
+    }
+}
+
 /* ===== İnce üst şerit ===== */
 
 .mac-topbar a:hover {

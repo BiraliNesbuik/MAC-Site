@@ -22,7 +22,15 @@ if (urun == null) {
     // Sağ taraf: ad, yıldızlar, fiyat, özet, bilgiler
     document.getElementById("detay-ad").innerHTML = urun.ad;
     document.getElementById("detay-yildiz").innerHTML = yildizlar(urun.puan);
-    document.getElementById("detay-yorum-sayisi").innerHTML = "(" + urun.yorumlar.length + " yorum)";
+    // Puanı Türkçe yaz: 4.9 → "4,9" (henüz puanı olmayan ürünlerde "–")
+    var puanYazisi = "–";
+    if (urun.puan > 0) {
+        puanYazisi = urun.puan.toFixed(1).replace(".", ",");
+    }
+    document.getElementById("detay-yorum-sayisi").innerHTML = puanYazisi + " / 5 · " + urun.yorumlar.length + " yorum";
+    document.getElementById("ozet-puan").innerHTML = puanYazisi;
+    document.getElementById("ozet-yildiz").innerHTML = yildizlar(urun.puan);
+    document.getElementById("ozet-sayi").innerHTML = urun.yorumlar.length + " değerlendirme";
     var fiyat = fiyatYaz(urun.fiyat);
     if (urun.eskiFiyat) {
         fiyat += ' <small class="text-muted ml-2"><del>' + fiyatYaz(urun.eskiFiyat) + '</del></small>';

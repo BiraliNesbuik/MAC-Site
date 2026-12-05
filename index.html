@@ -52,7 +52,7 @@
                     </span>
                 </a>
             </div>
-            <div class="col-lg-6 col-6 text-left">
+            <div class="col-lg-6 col-12 order-3 order-lg-2">
                 <form action="urunler.html">
                     <div class="input-group">
                         <input type="text" name="ara" class="form-control" placeholder="Ürün ara..."
@@ -66,7 +66,7 @@
                 </form>
             </div>
             <!-- Kalp ve sepetin yeri-->
-            <div class="col-lg-3 col-6 text-right">
+            <div class="col-lg-3 col-12 order-2 order-lg-3 text-center text-lg-right mb-3 mb-lg-0">
                 <!-- Kişi butonu: giriş yapılınca uyelik.js "Giriş Yap" yerine üyenin adını yazar -->
                 <a href="giris.html" class="btn border" aria-label="Hesabım">
                     <i class="fas fa-user text-primary"></i>
@@ -175,7 +175,7 @@
 
                                 </div>
                                 <div class="mac-slide-kapak">
-                                    <img src="img/urunler/Chainsaw.jpg" alt="Chainsaw Man Cilt 1 kapağı">
+                                    <img src="img/urunler/chainsaw.jpg" alt="Chainsaw Man Cilt 1 kapağı">
                                 </div>
                             </a>
                         </div>
@@ -277,17 +277,56 @@
     </div>
     <!-- Özellikler End -->
 
+    <!-- Kampanya Afişleri Start (Eshopper'ın "Offer" bölümü; renk bg-secondary yerine bg-dark) -->
+    <div class="container-fluid offer pt-5">
+        <div class="row px-xl-5">
+            <div class="col-md-6 pb-4">
+                <div class="position-relative bg-dark text-center text-md-right text-white mb-2 py-5 px-5">
+                    <img class="d-none d-md-block" src="img/urunler/watchmen.jpg" alt="">
+                    <div class="position-relative" style="z-index: 1;">
+                        <h5 class="text-uppercase text-primary mb-3">MAC10 kuponuyla %10 indirim</h5>
+                        <h1 class="mb-4 font-weight-semi-bold text-white">Çizgi Roman Haftası</h1>
+                        <a href="urunler.html?kategori=cizgi-roman" class="btn btn-outline-primary py-md-2 px-md-3">Hemen İncele</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 pb-4">
+                <div class="position-relative bg-dark text-center text-md-left text-white mb-2 py-5 px-5">
+                    <img class="d-none d-md-block" src="img/urunler/frieren.jpg" alt="">
+                    <div class="position-relative" style="z-index: 1;">
+                        <h5 class="text-uppercase text-primary mb-3">500 TL üzeri ücretsiz kargo</h5>
+                        <h1 class="mb-4 font-weight-semi-bold text-white">Yeni Seriler Rafta</h1>
+                        <a href="urunler.html?kategori=manga" class="btn btn-outline-primary py-md-2 px-md-3">Hemen İncele</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Kampanya Afişleri End -->
+
+    <!-- Yeni Gelenler: admin panelinden ürün eklenince görünür (d-none'ı js/anasayfa.js kaldırır) -->
+    <div class="container-fluid pt-5 d-none" id="yeni-gelenler">
+        <div class="text-center mb-5">
+            <h2 class="section-title h1 px-5"><span class="px-2">Yeni Gelenler</span></h2>
+        </div>
+        <div class="row px-xl-5 justify-content-center">
+            <div class="col-xl-9">
+                <div class="row pb-3" id="yeni-urunler"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Products Start -->
     <div class="container-fluid pt-5">
-        <div class="text-center mb-4">
-            <h2 class="section-title px-5"><span class="px-2">Fırsatları Kaçırma!</span></h2>
+        <div class="text-center mb-5">
+            <h2 class="section-title h1 px-5"><span class="px-2">Fırsatları Kaçırma!</span></h2>
         </div>
         <div class="row px-xl-5 justify-content-center">
             <div class="col-xl-9">
                 <div class="row pb-3">
 
                     <!-- Ürün 1: One Piece -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -317,7 +356,7 @@
                     </div>
 
                     <!-- Ürün 2: Naruto -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -346,7 +385,7 @@
                     </div>
 
                     <!-- Ürün 3: Berserk -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -376,7 +415,7 @@
                     </div>
 
                     <!-- Ürün 4: Frieren -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -405,7 +444,7 @@
                     </div>
 
                     <!-- Ürün 5: Death Note -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -434,7 +473,7 @@
                     </div>
 
                     <!-- Ürün 6: Spy x Family -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -464,7 +503,7 @@
                     </div>
 
                     <!-- Ürün 7: Jujutsu Kaisen -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -493,7 +532,7 @@
                     </div>
 
                     <!-- Ürün 8: Watchmen -->
-                    <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                    <div class="col-lg-3 col-6 pb-1">
                         <div class="card product-item border-0 mb-4">
                             <div
                                 class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
@@ -536,7 +575,7 @@
     <!-- Duyurular Start -->
     <section class="container-fluid bg-dark mac-haberler mt-5 py-5">
         <div class="text-center mb-5">
-            <h2 class="section-title px-5"><span class="px-2 bg-dark">Duyurular ve Etkinlikler</span></h2>
+            <h2 class="section-title h1 px-5"><span class="px-2 bg-dark">Duyurular ve Etkinlikler</span></h2>
         </div>
 
         <!-- Duyuru kartları JS ile buraya doldurulacak -->
@@ -692,6 +731,7 @@
     <script src="mail/contact.js"></script>
 
     <!-- MAÇ verisi -->
+    <script src="js/urun_veri.js"></script>
     <script src="js/duyuru_veri.js"></script>
     <script src="js/anasayfa.js"></script>
 

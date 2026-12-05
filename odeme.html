@@ -52,7 +52,7 @@
                     </span>
                 </a>
             </div>
-            <div class="col-lg-6 col-6 text-left">
+            <div class="col-lg-6 col-12 order-3 order-lg-2">
                 <form action="urunler.html">
                     <div class="input-group">
                         <input type="text" name="ara" class="form-control" placeholder="Ürün ara..."
@@ -66,7 +66,7 @@
                 </form>
             </div>
             <!-- Kalp ve sepetin yeri-->
-            <div class="col-lg-3 col-6 text-right">
+            <div class="col-lg-3 col-12 order-2 order-lg-3 text-center text-lg-right mb-3 mb-lg-0">
                 <!-- Kişi butonu: giriş yapılınca uyelik.js "Giriş Yap" yerine üyenin adını yazar -->
                 <a href="giris.html" class="btn border" aria-label="Hesabım">
                     <i class="fas fa-user text-primary"></i>
@@ -147,7 +147,7 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="fatura-telefon">Telefon *</label>
-                            <input class="form-control" type="tel" id="fatura-telefon" placeholder="05xx xxx xx xx" required>
+                            <input class="form-control" type="tel" id="fatura-telefon" placeholder="05xx xxx xx xx" pattern="0?5[0-9]{2} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" title="Ör. 0555 123 45 67" required>
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="fatura-adres1">Adres *</label>
@@ -250,7 +250,7 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="fatura-posta">Posta Kodu *</label>
-                            <input class="form-control" type="text" id="fatura-posta" placeholder="34710" required>
+                            <input class="form-control" type="text" id="fatura-posta" placeholder="34710" pattern="[0-9]{5}" maxlength="5" inputmode="numeric" title="5 haneli posta kodu" required>
                         </div>
                         <div class="col-md-12 form-group">
                             <div class="custom-control custom-checkbox">
@@ -277,7 +277,7 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="teslimat-telefon">Telefon</label>
-                            <input class="form-control" type="tel" id="teslimat-telefon" placeholder="05xx xxx xx xx">
+                            <input class="form-control" type="tel" id="teslimat-telefon" placeholder="05xx xxx xx xx" pattern="0?5[0-9]{2} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" title="Ör. 0555 123 45 67">
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="teslimat-adres1">Adres</label>
@@ -380,7 +380,7 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="teslimat-posta">Posta Kodu</label>
-                            <input class="form-control" type="text" id="teslimat-posta" placeholder="34710">
+                            <input class="form-control" type="text" id="teslimat-posta" placeholder="34710" pattern="[0-9]{5}" maxlength="5" inputmode="numeric" title="5 haneli posta kodu">
                         </div>
                     </div>
                 </div>

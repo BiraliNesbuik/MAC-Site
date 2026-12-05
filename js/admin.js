@@ -41,6 +41,22 @@ function bugun() {
     return t.getFullYear() + "-" + ay + "-" + gun;
 }
 
+// ---------- Özet kartları ----------
+// urunler ve duyurular dizileri sayfa açılırken bir kez oluşuyor (admin'in eklediği kayıtlar
+// dahil). Panelde ekleme/silme yapılınca diziler değişmediği için sayıyı şöyle buluyoruz:
+// sitenin kendi kayıtları (sabit) + şu an panelde kayıtlı olanlar.
+var temelUrunSayisi = urunler.length - adminListeOku("mac_admin_urunler").length;
+var temelDuyuruSayisi = duyurular.length - adminListeOku("mac_admin_duyurular").length;
+
+function ozetiYaz() {
+    var eklenenUrun = adminListeOku("mac_admin_urunler").length;
+    var eklenenDuyuru = adminListeOku("mac_admin_duyurular").length;
+    document.getElementById("ozet-urun").innerHTML = temelUrunSayisi + eklenenUrun;
+    document.getElementById("ozet-duyuru").innerHTML = temelDuyuruSayisi + eklenenDuyuru;
+    document.getElementById("ozet-uye").innerHTML = uyeleriOku().length;
+    document.getElementById("ozet-eklenen").innerHTML = eklenenUrun + eklenenDuyuru;
+}
+
 // ---------- Giriş / çıkış ----------
 // sessionStorage: localStorage gibi ama sekme kapanınca silinir.
 // Yönetici girişinin tarayıcı kapanınca kendiliğinden düşmesi için bunu seçtik.
@@ -109,6 +125,10 @@ function urunEkle(olay) {
     var eskiFiyat = null;
     if (eskiFiyatYazi != "") {
         eskiFiyat = Number(eskiFiyatYazi);
+        if (eskiFiyat <= fiyat) {
+            mesajGoster("urun-mesaj", "danger", "İndirimden önceki fiyat, satış fiyatından yüksek olmalı. İndirim yoksa boş bırak.");
+            return;
+        }
     }
 
     var gorsel = "img/duyurular/varsayilan.jpg";
@@ -190,6 +210,7 @@ function duyuruEkle(olay) {
 
 // ---------- Eklenenler sekmesi ----------
 function listeleriCiz() {
+    ozetiYaz();
     var urunlerim = adminListeOku("mac_admin_urunler");
     var satirlar = "";
     for (var i = 0; i < urunlerim.length; i++) {

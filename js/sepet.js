@@ -14,14 +14,11 @@ function sepetiYaz(sepet) {
     localStorage.setItem(kisiAnahtari("mac_sepet"), JSON.stringify(sepet));
 }
 
-// Topbar'daki sepet ikonunun yanındaki sayı: sepetteki toplam adet
+// Sepet ikonunun yanındaki sayı: sepette KAÇ FARKLI ÜRÜN var (adetler değil).
+// Aynı üründen 30 tane de alınsa 1 sayılır; Object.keys nesnedeki anahtarları dizi olarak verir.
 function sepetSayaciGuncelle() {
     var sepet = sepetiOku();
-    var toplam = 0;
-    for (var id in sepet) {
-        toplam += sepet[id];
-    }
-    document.getElementById("sepet-sayac").innerHTML = toplam;
+    document.getElementById("sepet-sayac").innerHTML = Object.keys(sepet).length;
 }
 
 function sepeteEkle(id, adet) {
@@ -50,6 +47,13 @@ document.addEventListener("click", function (olay) {
     var adetKutusu = document.getElementById("detay-adet");
     if (buton.id == "detay-sepet" && adetKutusu != null) {
         adet = parseInt(adetKutusu.value) || 1;
+        if (adet < 1) {
+            adet = 1;           // "-5" gibi eksi değerler sepete girmesin
+        }
+        if (adet > 99) {
+            adet = 99;          // "999999999" gibi saçma adetler de girmesin
+        }
+        adetKutusu.value = adet;   // kutuda da düzeltilmiş sayı görünsün
     }
     sepeteEkle(buton.getAttribute("data-sepet"), adet);
 });

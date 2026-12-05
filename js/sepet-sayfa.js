@@ -38,12 +38,16 @@ function sepetiCiz() {
         document.getElementById("ozet-indirim-satir").classList.add("d-none");
     }
 
-    // Sepet boşsa ödemeye geçilemesin
+    // Sepet boşsa ya da bütün adetler 0 ise ödemeye geçilemesin
     var odemeBtn = document.getElementById("odeme-btn");
-    if (h.satirlar.length == 0) {
+    if (h.araToplam == 0) {
         odemeBtn.classList.add("disabled");
+        odemeBtn.setAttribute("tabindex", "-1");          // Tab tuşu üstüne gelmesin
+        odemeBtn.setAttribute("aria-disabled", "true");   // ekran okuyuculara "kapalı" desin
     } else {
         odemeBtn.classList.remove("disabled");
+        odemeBtn.removeAttribute("tabindex");
+        odemeBtn.removeAttribute("aria-disabled");
     }
 }
 
@@ -51,8 +55,8 @@ function sepetiCiz() {
 function adetDegistir(id, fark) {
     var sepet = sepetiOku();
     sepet[id] += fark;
-    if (sepet[id] <= 0) {
-        delete sepet[id];           // adet 0'a inerse ürünü sepetten çıkar
+    if (sepet[id] < 0) {
+        sepet[id] = 0;              // 0'ın altına inmesin. Ürün sadece X butonuyla silinir.
     }
     sepetiYaz(sepet);
     sepetSayaciGuncelle();

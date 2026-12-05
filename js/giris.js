@@ -82,6 +82,10 @@ function uyeOl(olay) {
 
     // Boş alan, e-posta biçimi ve en az 6 karakter kontrolünü HTML (required,
     // type="email", minlength) zaten yapıyor. JS sadece HTML'in yapamadığını kontrol ediyor:
+    if (sifre.trim().length < 6) {
+        mesajGoster("danger", "Şifre en az 6 karakter olmalı (boşluklar sayılmaz).");
+        return;
+    }
     if (sifre != sifre2) {
         mesajGoster("danger", "Şifreler birbirini tutmuyor.");
         return;

@@ -7,12 +7,15 @@ function ozetiCiz() {
     var html = "";
     for (var i = 0; i < h.satirlar.length; i++) {
         var s = h.satirlar[i];
+        if (s.adet == 0) {
+            continue;                   // sepette 0 adet bırakılan ürün siparişe girmez
+        }
         html += '<div class="d-flex justify-content-between">' +
             '<p>' + s.urun.ad + ' × ' + s.adet + '</p>' +
             '<p>' + fiyatYaz(s.tutar) + '</p>' +
         '</div>';
     }
-    if (h.satirlar.length == 0) {
+    if (h.araToplam == 0) {
         html = '<p>Sepetin boş. <a href="urunler.html">Alışverişe başla</a></p>';
     }
     document.getElementById("odeme-urunler").innerHTML = html;
@@ -29,7 +32,7 @@ function ozetiCiz() {
 // "Siparişi Tamamla": form geçerliyse (bütün zorunlu alanlar doluysa) burası çalışır
 function siparisVer(olay) {
     olay.preventDefault();
-    if (sepetHesapla().satirlar.length == 0) {
+    if (sepetHesapla().araToplam == 0) {
         bildirimGoster("Sepetin boş, önce ürün eklemelisin");
         return;
     }

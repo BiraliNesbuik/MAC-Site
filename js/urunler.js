@@ -17,7 +17,7 @@ function fiyatUygunMu(fiyat, aralik) {
 
 // Ürünleri seçilen filtrelere göre süzüp ekrana bas
 function listele() {
-    var aranan = document.getElementById("urun-ara").value.toLocaleLowerCase("tr-TR");
+    var aranan = document.getElementById("urun-ara").value.trim().toLocaleLowerCase("tr-TR");
     var sonuc = [];
 
     for (var i = 0; i < urunler.length; i++) {

@@ -37,3 +37,17 @@ function duyuruAc(sira) {
     document.getElementById("duyuruModalIcerik").innerHTML = d.icerik;
     document.getElementById("duyuruModalEkler").innerHTML = ekleriYaz(d);
 }
+// 4) Yeni Gelenler: admin panelinden eklenen ürünler varsa en yeni 4 tanesini göster.
+//    Hiç ürün eklenmediyse bölüm gizli kalır (HTML'de d-none ile başlıyor).
+//    Kartı çizen kartIci() fonksiyonu urun_veri.js'te hazır, Ürünlerimiz sayfası da onu kullanıyor.
+var yeniKayit = localStorage.getItem("mac_admin_urunler");
+if (yeniKayit != null) {
+    var yeniUrunler = JSON.parse(yeniKayit);          // admin en yenisini başa ekliyor
+    var yeniKutu = document.getElementById("yeni-urunler");
+    for (var y = 0; y < yeniUrunler.length && y < 4; y++) {
+        yeniKutu.innerHTML += '<div class="col-lg-3 col-6 pb-1">' + kartIci(yeniUrunler[y]) + '</div>';
+    }
+    if (yeniUrunler.length > 0) {
+        document.getElementById("yeni-gelenler").classList.remove("d-none");
+    }
+}
