@@ -18,12 +18,12 @@ for (var i = 0; i < 5; i++) {
     liste.innerHTML +=
         '<div class="col-lg-4 col-md-6 mb-5">' +
             '<div class="cat-item mac-haber">' +
-                '<p class="mac-haber-ust">' + tarihYaz(d.tarih) + ' · ' + d.tur + '</p>' +
-                '<a href="#" class="cat-img mac-haber-gorsel" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">' +
+                '<p class="small text-white-50 mb-2">' + tarihYaz(d.tarih) + ' · ' + d.tur + '</p>' +
+                '<a href="#" class="cat-img mac-haber-gorsel d-block mb-3" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">' +
                     '<img class="img-fluid" src="' + gorsel + '" alt="' + d.baslik + '">' +
                 '</a>' +
-                '<h5 class="mac-haber-baslik">' + d.baslik + '</h5>' +
-                '<p class="mac-haber-ozet">' + d.ozet + '</p>' +
+                '<h5 class="text-white mb-2">' + d.baslik + '</h5>' +
+                '<p class="text-white-50 mb-4">' + d.ozet + '</p>' +
                 '<a href="#" class="btn btn-primary py-2 px-4" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">Devamını Oku</a>' +
             '</div>' +
         '</div>';

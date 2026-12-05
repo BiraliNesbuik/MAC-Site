@@ -5,6 +5,7 @@
 }
 
 /* ===== Menü şeridi ===== */
+/* Menü şeridinin zemini */
 .mac-navbar {
     background: var(--mac-siyah);
 }
@@ -23,23 +24,6 @@
 .mac-navbar .navbar-nav .nav-link.active {
     color: #ffffff;
     border-bottom-color: var(--mac-kirmizi);
-}
-
-/* Açılan alt menü kutusu */
-.mac-navbar .dropdown-menu {
-    border: 2px solid var(--mac-siyah);
-    padding: 0;
-}
-
-/* Alt menüdeki satırlar */
-.mac-navbar .dropdown-item {
-    padding: 10px 16px;
-    font-weight: 500;
-}
-
-.mac-navbar .dropdown-item:hover {
-    background: var(--mac-kirmizi);
-    color: #ffffff;
 }
 
 /* ===== Logo ===== */
@@ -83,7 +67,6 @@
 .mac-logo-text span {
     display: block;
 }
-
 
 /* ===== Ana sayfa slider ===== */
 .mac-hero {
@@ -194,25 +177,6 @@
     border: 3px solid var(--mac-siyah);
 }
 
-/* Oklar: beyaz kare, siyah çerçeve */
-.mac-hero .carousel-control-prev,
-.mac-hero .carousel-control-next {
-    width: 7%;
-    z-index: 3;
-    opacity: 1;
-}
-
-.mac-ok {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    color: var(--mac-siyah);
-    border: 2px solid var(--mac-siyah);
-}
-
 /* Telefon: daha küçük kapak, açıklama gizli */
 @media (max-width: 767.98px) {
     .mac-hero .carousel-item {
@@ -240,7 +204,6 @@
         height: 165px;
     }
 }
-
 
 /* ===== Kategori sırtları (slider'ın yanı) ===== */
 .sirtlar {
@@ -299,33 +262,16 @@
     }
 }
 
-
 /* ===== İnce üst şerit ===== */
-.mac-topbar {
-    background: var(--mac-kirmizi);
-    padding-top: 4px;
-    padding-bottom: 4px;
-    font-size: 0.8rem;
-}
 
 .mac-topbar a:hover {
     text-decoration: underline;
-}
-
-/* ===== Kalp ve sepet ikonları ===== */
-.mac-ikon {
-    color: var(--mac-kirmizi);
 }
 
 /* ===== Footer ===== */
 .mac-footer {
     background: var(--mac-siyah);
     color: #ffffff;
-    margin-top: 6rem;
-}
-
-.mac-footer-bitisik {
-    margin-top: 0;
 }
 
 .mac-footer a {
@@ -337,15 +283,6 @@
     text-decoration: none;
 }
 
-/* Sütun başlıkları: logodaki çizgi roman fontu */
-.mac-footer-baslik {
-    color: #ffffff;
-    font-family: 'Bangers', sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-    margin-bottom: 1.5rem;
-}
-
 /* Siyah zeminde logo: siyah çizgiler beyaza döner */
 .mac-footer .mac-logo-text {
     color: #ffffff;
@@ -355,15 +292,6 @@
     border-color: #ffffff;
     box-shadow: 4px 4px 0 #ffffff;
 }
-
-/* En alt satır: ince çizgiyle ayrılmış */
-.mac-footer-alt {
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 0.9rem;
-}
-
-
-
 
 /* ===== Ürün kartları ===== */
 /* Kapaklar aynı oranda dursun (2:3, kitap kapağı oranı) */
@@ -385,15 +313,9 @@
     cursor: pointer;
 }
 
-
 /* Şablonun hover'da büyütme efektini kapat */
 .product-item:hover .product-img img {
     transform: none;
-}
-
-/* Şablonun pembe hover rengi yerine kırmızı */
-.product-item .btn:hover {
-    color: var(--mac-kirmizi) !important;
 }
 
 /* ===== Duyurular bölümü (koyu zemin, görselli kartlar) ===== */
@@ -415,18 +337,6 @@
     background: #ffffff;
 }
 
-/* Kart: çerçeve yok, sadece içerik */
-.mac-haber-ust {
-    color: #aaaaaa;
-    font-size: 0.85rem;
-    margin-bottom: 10px;
-}
-
-.mac-haber-gorsel {
-    display: block;
-    margin-bottom: 20px;
-}
-
 .mac-haber-gorsel img {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -436,16 +346,6 @@
 /* Şablonun hover'da büyütme efektini kapat */
 .cat-item:hover .cat-img img {
     transform: none;
-}
-
-.mac-haber-baslik {
-    color: #ffffff;
-    margin-bottom: 10px;
-}
-
-.mac-haber-ozet {
-    color: #aaaaaa;
-    margin-bottom: 20px;
 }
 
 /* ===== İç sayfalar ===== */
@@ -463,18 +363,6 @@
     font-size: 2rem;
     letter-spacing: 1px;
     margin-top: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.mac-sayfa p,
-.mac-sayfa li {
-    font-size: 1.05rem;
-    line-height: 1.8;
-}
-
-.mac-sayfa-ikon {
-    font-size: 2.5rem;
-    color: var(--mac-kirmizi);
     margin-bottom: 1rem;
 }
 
