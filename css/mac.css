@@ -5,11 +5,6 @@
 }
 
 /* ===== Menü şeridi ===== */
-/* Menü şeridinin zemini */
-.mac-navbar {
-    background: var(--mac-siyah);
-}
-
 /* Menüdeki linkler */
 .mac-navbar .navbar-nav .nav-link {
     color: #ffffff;
@@ -270,7 +265,6 @@
 
 /* ===== Footer ===== */
 .mac-footer {
-    background: var(--mac-siyah);
     color: #ffffff;
 }
 
@@ -320,17 +314,12 @@
 
 /* ===== Duyurular bölümü (koyu zemin, görselli kartlar) ===== */
 .mac-haberler {
-    background: var(--mac-siyah);
     color: #ffffff;
 }
 
 /* Şablonun başlık hilesi: çizgiyi örten zemin artık beyaz değil, koyu */
 .mac-haberler .section-title {
     color: #ffffff;
-}
-
-.mac-haberler .section-title span {
-    background: var(--mac-siyah);
 }
 
 .mac-haberler .section-title::before {
@@ -349,15 +338,6 @@
 }
 
 /* ===== İç sayfalar ===== */
-.mac-sayfa-baslik {
-    font-family: 'Bangers', sans-serif;
-    font-size: 3rem;
-    letter-spacing: 1px;
-    border-bottom: 5px solid var(--mac-kirmizi);
-    display: inline-block;
-    margin-bottom: 1.5rem;
-}
-
 .mac-sayfa h2 {
     font-family: 'Bangers', sans-serif;
     font-size: 2rem;
