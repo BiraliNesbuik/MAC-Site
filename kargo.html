@@ -69,7 +69,7 @@
             <div class="col-lg-3 col-6 text-right">
                 <a href="favoriler.html" class="btn border" aria-label="Favorilerim">
                     <i class="fas fa-heart mac-ikon"></i>
-                    <span class="badge">0</span>
+                    <span class="badge" id="favori-sayac">0</span>
                 </a>
                 <a href="sepet.html" class="btn border" aria-label="Sepetim">
                     <i class="fas fa-shopping-cart mac-ikon"></i>
@@ -226,11 +226,11 @@
                     <!-- 4. sütun: sosyal medya + çalışma saatleri -->
                     <div class="col-md-4 mb-5">
                         <h5 class="mac-footer-baslik">Bizi Takip Edin</h5>
-                        <div class="mac-footer-sosyal mb-4">
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                            <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                        <div class="d-inline-flex align-items-center mb-4">
+                            <a class="text-white pr-3" href="#" aria-label="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
+                            <a class="text-white pr-3" href="#" aria-label="X (Twitter)"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a class="text-white pr-3" href="#" aria-label="YouTube"><i class="fab fa-youtube fa-lg"></i></a>
+                            <a class="text-white pr-3" href="#" aria-label="Discord"><i class="fab fa-discord fa-lg"></i></a>
                         </div>
                         <p class="mb-1 font-weight-bold">Çalışma saatleri</p>
                         <p>Her gün 10:00 – 21:00</p>
@@ -260,6 +260,12 @@
 
 
 
+    <!-- Bildirim (Bootstrap toast): "Favorilere eklendi" gibi mesajlar -->
+    <div class="toast bg-dark text-white mac-bildirim" id="bildirim" role="status" aria-live="polite" data-delay="2000">
+        <div class="toast-body" id="bildirim-metin"></div>
+    </div>
+
+
     <!-- Back to Top -->
     <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
 
@@ -273,6 +279,9 @@
     <!-- Contact Javascript File -->
     <script src="mail/jqBootstrapValidation.min.js"></script>
     <script src="mail/contact.js"></script>
+
+    <!-- Favoriler (bütün sayfalarda) -->
+    <script src="js/favori.js"></script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>

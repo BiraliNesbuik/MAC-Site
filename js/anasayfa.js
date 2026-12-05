@@ -24,7 +24,7 @@ for (var i = 0; i < 5; i++) {
                 '</a>' +
                 '<h5 class="mac-haber-baslik">' + d.baslik + '</h5>' +
                 '<p class="mac-haber-ozet">' + d.ozet + '</p>' +
-                '<a href="#" class="btn mac-haber-btn" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">Devamını Oku</a>' +
+                '<a href="#" class="btn btn-primary py-2 px-4" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">Devamını Oku</a>' +
             '</div>' +
         '</div>';
 }
