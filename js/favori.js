@@ -4,7 +4,7 @@
 
 // Favori listesini tarayıcının hafızasından oku (ör. ["one-piece-1", "naruto-1"])
 function favorileriOku() {
-    var kayit = localStorage.getItem("mac_favoriler");
+    var kayit = localStorage.getItem(kisiAnahtari("mac_favoriler"));
     if (kayit == null) {
         return [];                       // daha önce hiç favori eklenmemiş
     }
@@ -13,7 +13,7 @@ function favorileriOku() {
 
 // Favori listesini tarayıcının hafızasına yaz
 function favorileriYaz(liste) {
-    localStorage.setItem("mac_favoriler", JSON.stringify(liste));   // diziyi metne çevirip sakla
+    localStorage.setItem(kisiAnahtari("mac_favoriler"), JSON.stringify(liste));   // diziyi metne çevirip sakla
 }
 
 // Topbar'daki kalbin yanındaki sayıyı güncelle

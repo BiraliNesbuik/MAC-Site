@@ -37,7 +37,7 @@ function siparisVer(olay) {
     var ad = document.getElementById("fatura-ad").value;
 
     // Sepeti ve kuponu temizle
-    localStorage.removeItem("mac_sepet");
+    localStorage.removeItem(kisiAnahtari("mac_sepet"));
     localStorage.removeItem("mac_kupon");
     sepetSayaciGuncelle();
 
@@ -56,3 +56,11 @@ function siparisVer(olay) {
 }
 
 ozetiCiz();
+
+// Giriş yapılmışsa fatura bilgilerindeki ad, soyad ve e-postayı kendiliğinden doldur
+var girisliUye = aktifUye();
+if (girisliUye != null) {
+    document.getElementById("fatura-ad").value = girisliUye.ad;
+    document.getElementById("fatura-soyad").value = girisliUye.soyad;
+    document.getElementById("fatura-eposta").value = girisliUye.eposta;
+}

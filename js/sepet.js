@@ -3,7 +3,7 @@
 // Sepetin yapısı: { "naruto-1": 2, "frieren-1": 1 }  (ürün kimliği: adet)
 
 function sepetiOku() {
-    var kayit = localStorage.getItem("mac_sepet");
+    var kayit = localStorage.getItem(kisiAnahtari("mac_sepet"));
     if (kayit == null) {
         return {};
     }
@@ -11,7 +11,7 @@ function sepetiOku() {
 }
 
 function sepetiYaz(sepet) {
-    localStorage.setItem("mac_sepet", JSON.stringify(sepet));
+    localStorage.setItem(kisiAnahtari("mac_sepet"), JSON.stringify(sepet));
 }
 
 // Topbar'daki sepet ikonunun yanındaki sayı: sepetteki toplam adet

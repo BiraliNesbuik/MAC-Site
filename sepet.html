@@ -67,6 +67,11 @@
             </div>
             <!-- Kalp ve sepetin yeri-->
             <div class="col-lg-3 col-6 text-right">
+                <!-- Kişi butonu: giriş yapılınca uyelik.js "Giriş Yap" yerine üyenin adını yazar -->
+                <a href="giris.html" class="btn border" aria-label="Hesabım">
+                    <i class="fas fa-user text-primary"></i>
+                    <span class="d-none d-md-inline ml-1" id="uye-adi">Giriş Yap</span>
+                </a>
                 <a href="favoriler.html" class="btn border" aria-label="Favorilerim">
                     <i class="fas fa-heart text-primary"></i>
                     <span class="badge" id="favori-sayac">0</span>
@@ -305,6 +310,7 @@
     <script src="js/urun_veri.js"></script>
 
     <!-- Favoriler (bütün sayfalarda) -->
+    <script src="js/uyelik.js"></script>
     <script src="js/favori.js"></script>
     <script src="js/sepet.js"></script>
 
