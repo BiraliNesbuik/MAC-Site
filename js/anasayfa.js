@@ -8,14 +8,24 @@ var liste = document.getElementById("duyuru-listesi");
 for (var i = 0; i < 5; i++) {
     var d = duyurular[i];
 
+    // Görseli olmayan duyuruda (ör. admin'den görselsiz eklenen) varsayılan görsel kullan
+    var gorsel = d.gorsel;
+    if (gorsel == undefined || gorsel == "") {
+        gorsel = "img/duyurular/varsayilan.jpg";
+    }
+
+    // Kart: Eshopper'ın "cat-item" (kategori kartı) bileşenini baz alıyor
     liste.innerHTML +=
-        '<div class="col-lg-4 col-md-6 mb-4">' +
-            '<a href="#" class="mac-duyuru-kart" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">' +
-                '<span class="mac-duyuru-tur">' + d.tur + '</span>' +
-                '<h5 class="mt-3">' + d.baslik + '</h5>' +
-                '<p>' + d.ozet + '</p>' +
-                '<small class="text-muted">' + tarihYaz(d.tarih) + '</small>' +
-            '</a>' +
+        '<div class="col-lg-4 col-md-6 mb-5">' +
+            '<div class="cat-item mac-haber">' +
+                '<p class="mac-haber-ust">' + tarihYaz(d.tarih) + ' · ' + d.tur + '</p>' +
+                '<a href="#" class="cat-img mac-haber-gorsel" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">' +
+                    '<img class="img-fluid" src="' + gorsel + '" alt="' + d.baslik + '">' +
+                '</a>' +
+                '<h5 class="mac-haber-baslik">' + d.baslik + '</h5>' +
+                '<p class="mac-haber-ozet">' + d.ozet + '</p>' +
+                '<a href="#" class="btn mac-haber-btn" data-toggle="modal" data-target="#duyuruModal" onclick="duyuruAc(' + i + ')">Devamını Oku</a>' +
+            '</div>' +
         '</div>';
 }
 

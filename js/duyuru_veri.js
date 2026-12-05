@@ -4,60 +4,49 @@
 
 const duyurular = [
     {
-        id: "hosgeldin-kuponu",
-        tarih: "2026-11-21",
-        tur: "Kampanya",
-        baslik: "Hoş geldin kuponu: ilk siparişine 75 TL indirim",
-        ozet: "HOSGELDIN koduyla 500 TL ve üzeri ilk siparişinde 75 TL indirim.",
-        icerik: "MAÇ'ta ilk alışverişini yapacak okurlarımıza özel: sepette HOSGELDIN kodunu gir, 500 TL ve üzeri ilk siparişinde 75 TL indirim kazan. Kod yalnızca ilk siparişte geçerlidir ve kasım manga festivali indirimiyle birlikte kullanılabilir."
-    },
-    {
-        id: "okuma-kulubu-chainsaw",
-        tarih: "2026-11-20",
+        id: "dnd-masasi",
+        tarih: "2026-12-04",
         tur: "Etkinlik",
-        baslik: "Manga okuma kulübü: Chainsaw Man",
-        ozet: "2 Aralık Çarşamba 19:00'da serinin ilk cildini birlikte tartışıyoruz.",
-        icerik: "Aylık okuma kulübümüzün bu ayki konuğu Chainsaw Man. Serinin ilk cildini, Denji'nin hikâyesini ve Tatsuki Fujimoto'nun anlatım dilini birlikte konuşacağız. Kitabı okumadıysan da gelebilirsin. Çay ve kahve bizden."
+        gorsel: "img/duyurular/dnd.jpg",
+        baslik: "Her cuma D&D masası: sen de katıl!",
+        ozet: "Her cuma 20:00'da mağazamızda Dungeons & Dragons oynuyoruz. Hiç oynamadıysan da gel. Öğretiriz :)",
+        icerik: "Her cuma 19:00–23:00 arasında Kadıköy mağazamızın okuma köşesinde Dungeons & Dragons masası kuruyoruz. Yeni başlayanlar için hazır karakterler ve zarlar bizden, kuralları oyun içinde öğretiyoruz. Masa 6 kişilik, yerini ayırtmak için İletişim sayfasından bize yazabilirsin. Katılım ücretsiz."
     },
     {
-        id: "kasim-manga-festivali",
-        tarih: "2026-11-18",
-        tur: "Kampanya",
-        baslik: "Kasım manga festivali: tüm mangalarda %20 indirim",
-        ozet: "18–30 Kasım arasında tüm manga ciltlerinde %20 indirim. 3 cilt alana ayraç seti hediye!",
-        icerik: "Yılın en büyük manga kampanyası başladı! 18–30 Kasım tarihleri arasında hem sitemizde hem Kadıköy mağazamızda tüm manga ciltlerinde %20 indirim uygulanıyor. Aynı siparişte 3 veya daha fazla cilt alan okurlarımıza 6'lı manga ayraç seti hediye. İndirim sepette otomatik uygulanır."
+        id: "cosplay-atolyesi",
+        tarih: "2026-12-02",
+        tur: "Etkinlik",
+        gorsel: "img/duyurular/cosplay.jpg",
+        baslik: "Cosplay atölyesi: kendi aksesuarını yap",
+        ozet: "13 Aralık Cumartesi 13:00–17:00. EVA köpüğü ve kumaşla kendi cosplay aksesuarını tasarla.",
+        icerik: "Cosplay sezonuna hazırlık için aksesuar atölyesi düzenliyoruz. EVA köpüğü ve kumaşla kalkan, taç ya da maske gibi bir aksesuarı baştan sona birlikte yapacağız. Bütün malzemeler ücrete dahil, atölye sonunda ürün senin. Kontenjan 12 kişi."
     },
     {
-        id: "chainsaw-man-on-siparis",
-        tarih: "2026-11-12",
-        tur: "Yeni Ürün",
-        baslik: "Chainsaw Man'in yeni cildi ön siparişte",
-        ozet: "Yeni Türkçe cilt aralık başında raflarda. Ön sipariş verenlere kartpostal hediye.",
-        icerik: "Chainsaw Man'in yeni Türkçe cildi için ön siparişler açıldı. Kitap aralık ayının ilk haftasında raflarda olacak. Ön sipariş veren okurlarımıza MAÇ'a özel çift taraflı kartpostal hediye ediyoruz."
+        id: "cizgi-roman-sohbet",
+        tarih: "2026-11-28",
+        tur: "Etkinlik",
+        gorsel: "img/duyurular/sohbet.jpg",
+        baslik: "Çizgi roman sohbet günü: Watchmen",
+        ozet: "19 Aralık Cumartesi 16:00'da Alan Moore'un Watchmen'ini konuşuyoruz. Çay ve kahve bizden.",
+        icerik: "Ayın çizgi roman sohbetinde Alan Moore ve Dave Gibbons'ın Watchmen'i masada. Hikâyenin katmanlarını, karakterleri ve çizgi roman tarihindeki yerini birlikte konuşacağız. Okumadıysan da gel, sohbet sonunda Watchmen'de %10 indirim var."
+    },
+    {
+        id: "takas-gunu",
+        tarih: "2026-11-24",
+        tur: "Etkinlik",
+        gorsel: "img/duyurular/takas.jpg",
+        baslik: "Manga ve çizgi roman takas günü",
+        ozet: "20 Aralık Pazar 14:00–18:00. Okuduğun ciltleri getir, hem yeni insanlarla tanış hem de yeni çizgi romanlar edin.",
+        icerik: "Yılın son takas gününde rafında bekleyen ciltleri getir, başka okurların ciltleriyle değiştir. Takasa getirdiğin her cilt için mağazada geçerli %5 indirim kuponu veriyoruz. Manga, çizgi roman ve artbook getirebilirsin. Kayıt gerekmez."
     },
     {
         id: "cizim-atolyesi",
-        tarih: "2026-11-05",
+        tarih: "2026-11-20",
         tur: "Etkinlik",
+        gorsel: "img/duyurular/cizim.jpg",
         baslik: "Ücretsiz manga çizim atölyesi",
-        ozet: "28 Kasım Cumartesi 14:00'te temel manga çizim teknikleri atölyesi. Kontenjan 20 kişi.",
-        icerik: "Etkinlik & Atölye Birimimizin düzenlediği temel manga çizimi atölyesi 28 Kasım Cumartesi 14:00–16:30 arasında Kadıköy mağazamızda yapılacak. Karakter yüz oranları, ifade çizimi ve panel düzeni işlenecek. Kâğıt ve kalemler bizden. Katılım ücretsiz."
-    },
-    {
-        id: "ucretsiz-kargo-500",
-        tarih: "2026-10-28",
-        tur: "Duyuru",
-        baslik: "Ücretsiz kargo limiti 500 TL'ye düştü",
-        ozet: "Artık 500 TL ve üzeri tüm siparişlerde kargo bizden.",
-        icerik: "Okurlarımızdan gelen talepler doğrultusunda ücretsiz kargo limitini 750 TL'den 500 TL'ye indirdik. Tüm siparişler, kitap köşeleri ezilmesin diye karton köşe koruyucularla ve sağlam kutularda gönderilmeye devam ediyor."
-    },
-    {
-        id: "aksesuar-rafi",
-        tarih: "2026-10-15",
-        tur: "Yeni Ürün",
-        baslik: "Aksesuar rafımız genişledi",
-        ozet: "Akatsuki kolye, ayraç setleri ve Hasır Şapka replikası artık stoklarımızda.",
-        icerik: "Koleksiyoncu okurlarımız için aksesuar rafımızı genişlettik. Akatsuki Bulut Kolye, 6'lı Manga Ayraç Seti ve Hasır Şapka Replika artık hem mağazamızda hem sitemizde. Önümüzdeki aylarda figür ve poster koleksiyonları da eklenecek."
+        ozet: "27 Aralık Cumartesi 14:00'te temel manga çizim teknikleri dersimiz olacak. Seni de bekliyoruz.",
+        icerik: "Etkinlik & Atölye Birimimizin düzenlediği temel manga çizimi atölyesi 27 Aralık Cumartesi 14:00–16:30 arasında Kadıköy mağazamızda. Karakter yüz oranları, ifade çizimi ve panel düzeni işlenecek. Kâğıt ve kalemler bizden, katılım ücretsiz."
     }
 ];
 
