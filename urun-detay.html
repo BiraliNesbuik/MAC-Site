@@ -73,7 +73,7 @@
                 </a>
                 <a href="sepet.html" class="btn border" aria-label="Sepetim">
                     <i class="fas fa-shopping-cart text-primary"></i>
-                    <span class="badge">0</span>
+                    <span class="badge" id="sepet-sayac">0</span>
                 </a>
             </div>
         </div>
@@ -162,7 +162,7 @@
                             <i class="fa fa-minus"></i>
                             </button>
                         </div>
-                        <input type="text" class="form-control bg-secondary text-center" id="detay-adet" value="1" aria-label="Adet">
+                        <input type="text" class="form-control bg-dark text-white text-center" id="detay-adet" value="1" aria-label="Adet">
                         <div class="input-group-btn">
                             <button class="btn btn-primary btn-plus" aria-label="Artır">
                                 <i class="fa fa-plus"></i>
@@ -384,6 +384,7 @@
 
     <!-- Favoriler (bütün sayfalarda) -->
     <script src="js/favori.js"></script>
+    <script src="js/sepet.js"></script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>

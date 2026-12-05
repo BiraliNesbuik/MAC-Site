@@ -9,7 +9,7 @@ const duyurular = [
         tur: "Etkinlik",
         gorsel: "img/duyurular/dnd.jpg",
         baslik: "Her cuma D&D masası: sen de katıl!",
-        ozet: "Her cuma 20:00'da mağazamızda Dungeons & Dragons oynuyoruz. Hiç oynamadıysan da gel. Öğretiriz :)",
+        ozet: "Her cuma 19:00'da mağazamızda Dungeons & Dragons oynuyoruz. Hiç oynamadıysan da gel. Öğretiriz :)",
         icerik: "Her cuma 19:00–23:00 arasında Kadıköy mağazamızın okuma köşesinde Dungeons & Dragons masası kuruyoruz. Yeni başlayanlar için hazır karakterler ve zarlar bizden, kuralları oyun içinde öğretiyoruz. Masa 6 kişilik, yerini ayırtmak için İletişim sayfasından bize yazabilirsin. Katılım ücretsiz."
     },
     {
