@@ -24,7 +24,7 @@ function favoriSayaciGuncelle() {
 // Sayfadaki bütün kalpleri boya: favorideyse dolu (fas), değilse boş (far)
 function kalpleriBoya() {
     var liste = favorileriOku();
-    var butonlar = document.querySelectorAll(".mac-favori-btn");
+    var butonlar = document.querySelectorAll(".mac-favori-btn, .mac-favori-detay");
     for (var i = 0; i < butonlar.length; i++) {
         var urun = butonlar[i].getAttribute("data-urun");
         var ikon = butonlar[i].querySelector("i");
