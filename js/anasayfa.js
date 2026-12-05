@@ -35,4 +35,5 @@ function duyuruAc(sira) {
     document.getElementById("duyuruModalBaslik").innerHTML = d.baslik;
     document.getElementById("duyuruModalTarih").innerHTML = tarihYaz(d.tarih) + " · " + d.tur;
     document.getElementById("duyuruModalIcerik").innerHTML = d.icerik;
+    document.getElementById("duyuruModalEkler").innerHTML = ekleriYaz(d);
 }

@@ -557,6 +557,18 @@ const urunler = [
     }
 ];
 
+// Admin panelinden eklenen ürünler (localStorage'da durur) listenin BAŞINA eklenir.
+// Böylece Ürünlerimiz sayfasında en üstte görünür, Ürün Detay sayfası da onları
+// diğer ürünlerden farksız gösterir. Hiçbir sayfa kodu değişmeden çalışır.
+var adminUrunKaydi = localStorage.getItem("mac_admin_urunler");
+if (adminUrunKaydi != null) {
+    var adminUrunleri = JSON.parse(adminUrunKaydi);
+    // Sondan başa gidip her birini başa koyuyoruz: böylece kendi sıraları korunur
+    for (var au = adminUrunleri.length - 1; au >= 0; au--) {
+        urunler.unshift(adminUrunleri[au]);
+    }
+}
+
 // Kimliği verilen ürünü bulur (ör. "naruto-1"). Bulamazsa null döner.
 function urunBul(id) {
     for (var i = 0; i < urunler.length; i++) {

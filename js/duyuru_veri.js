@@ -50,6 +50,36 @@ const duyurular = [
     }
 ];
 
+// Admin panelinden eklenen duyurular listenin BAŞINA eklenir.
+// Admin her zaman bugünün tarihiyle eklediği için "yeniden eskiye" kuralı bozulmaz:
+// ana sayfa ilk 5'i, Duyurular sayfası hepsini aynı sırayla gösterir.
+var adminDuyuruKaydi = localStorage.getItem("mac_admin_duyurular");
+if (adminDuyuruKaydi != null) {
+    var adminDuyurulari = JSON.parse(adminDuyuruKaydi);
+    for (var ad2 = adminDuyurulari.length - 1; ad2 >= 0; ad2--) {
+        duyurular.unshift(adminDuyurulari[ad2]);
+    }
+}
+
+// Duyurunun PDF / Word eki varsa modalda indirme butonu olarak göster.
+// d.pdf = { ad: "program.pdf", veri: "data:application/pdf;base64,..." }
+// "download" özelliği, tıklanınca dosyanın açılmak yerine bu adla indirilmesini sağlar.
+function ekleriYaz(d) {
+    var html = "";
+    if (d.pdf) {
+        html += '<a class="btn border mr-2 mb-2" href="' + d.pdf.veri + '" download="' + d.pdf.ad + '">' +
+                '<i class="fas fa-file-pdf text-primary mr-2"></i>' + d.pdf.ad + '</a>';
+    }
+    if (d.word) {
+        html += '<a class="btn border mr-2 mb-2" href="' + d.word.veri + '" download="' + d.word.ad + '">' +
+                '<i class="fas fa-file-word text-primary mr-2"></i>' + d.word.ad + '</a>';
+    }
+    if (html != "") {
+        html = '<p class="font-weight-semi-bold mt-4 mb-2">Ekler</p>' + html;
+    }
+    return html;
+}
+
 // "2026-11-21" biçimindeki tarihi "21.11.2026" biçimine çevirir
 function tarihYaz(tarih) {
     var parcalar = tarih.split("-");   // ["2026", "11", "21"]
