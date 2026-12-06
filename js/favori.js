@@ -1,6 +1,6 @@
 // Favoriler
 
-// Favori listesini tarayıcının hafızasından oku (ör
+// Favori listesini tarayıcının hafızasından oku
 function favorileriOku() {
     var kayit = localStorage.getItem(kisiAnahtari("mac_favoriler"));
     if (kayit == null) {

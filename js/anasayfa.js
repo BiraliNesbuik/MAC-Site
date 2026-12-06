@@ -7,7 +7,7 @@ var liste = document.getElementById("duyuru-listesi");
 for (var i = 0; i < 5; i++) {
     var d = duyurular[i];
 
-    // Görseli olmayan duyuruda (ör
+    // Görseli olmayan duyuruda varsayılan görsel
     var gorsel = d.gorsel;
     if (gorsel == undefined || gorsel == "") {
         gorsel = "img/duyurular/varsayilan.jpg";

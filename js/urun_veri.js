@@ -569,7 +569,7 @@ if (adminUrunKaydi != null) {
     }
 }
 
-// Kimliği verilen ürünü bulur (ör
+// Kimliği verilen ürünü bulur
 function urunBul(id) {
     for (var i = 0; i < urunler.length; i++) {
         if (urunler[i].id == id) {
