@@ -1,10 +1,10 @@
-/* ===== MAÇ renkleri ===== */
+/* MAÇ renkleri*/
 :root {
     --mac-kirmizi: #E4002B;
     --mac-siyah: #141414;
 }
 
-/* ===== Menü şeridi ===== */
+/* Menü şeridi */
 /* Menüdeki linkler */
 .mac-navbar .navbar-nav .nav-link {
     color: #ffffff;
@@ -21,7 +21,7 @@
     border-bottom-color: var(--mac-kirmizi);
 }
 
-/* ===== Logo ===== */
+/*Logo*/
 .mac-logo {
     display: inline-flex;
     align-items: center;
@@ -47,7 +47,7 @@
     transform: rotate(-3deg);
 }
 
-/* Yanındaki üç satırlık yazı */
+/* Yanında üç satırlık yazı */
 .mac-logo-text {
     margin-left: 14px;
     line-height: 1.15;
@@ -63,7 +63,7 @@
     display: block;
 }
 
-/* ===== Ana sayfa slider ===== */
+/* Ana sayfa slider*/
 .mac-hero {
     border: 2px solid var(--mac-siyah);
 }
@@ -172,7 +172,7 @@
     border: 3px solid var(--mac-siyah);
 }
 
-/* Telefon: daha küçük kapak, açıklama gizli */
+/* Telefon daha küçük kapak, açıklama gizli */
 @media (max-width: 767.98px) {
     .mac-hero .carousel-item {
         height: 360px;
@@ -200,7 +200,7 @@
     }
 }
 
-/* ===== Kategori sırtları (slider'ın yanı) ===== */
+/* Kategori sırtları (slider'ın yanı)  */
 .sirtlar {
     display: flex;
     flex-direction: column;
@@ -266,13 +266,13 @@
     }
 }
 
-/* ===== İnce üst şerit ===== */
+/* İnce üst şerit */
 
 .mac-topbar a:hover {
     text-decoration: underline;
 }
 
-/* ===== Footer ===== */
+/* Footer */
 .mac-footer {
     color: #ffffff;
 }
@@ -296,7 +296,7 @@
     box-shadow: 4px 4px 0 #ffffff;
 }
 
-/* ===== Ürün kartları ===== */
+/* Ürün kartları */
 /* Kapaklar aynı oranda dursun (2:3, kitap kapağı oranı) */
 .product-item .product-img img {
     aspect-ratio: 2 / 3;
@@ -321,12 +321,12 @@
     transform: none;
 }
 
-/* ===== Duyurular bölümü (koyu zemin, görselli kartlar) ===== */
+/* Duyurular bölümü */
 .mac-haberler {
     color: #ffffff;
 }
 
-/* Şablonun başlık hilesi: çizgiyi örten zemin artık beyaz değil, koyu */
+/* Şablonun başlıgı */
 .mac-haberler .section-title {
     color: #ffffff;
 }
@@ -346,13 +346,13 @@
     transform: none;
 }
 
-/* ===== İç sayfalar ===== */
+/* İç sayfalar */
 .mac-sayfa h2 {
     margin-top: 2.5rem;
     margin-bottom: 1rem;
 }
 
-/* Bildirim (toast): ekranın sol altında sabit dursun */
+/* Bildirim  ekranın sol altında çıkıyor */
 .mac-bildirim {
     position: fixed;
     left: 20px;
@@ -360,7 +360,7 @@
     z-index: 1080;
 }
 
-/* Detay sayfası galerisi: görseller aynı oranda */
+/* Detay sayfasında görselleri aynı oranda yapma */
 #product-carousel img {
     aspect-ratio: 2 / 3;
     object-fit: cover;

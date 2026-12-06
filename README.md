@@ -2,9 +2,10 @@
 
 **Canlı site:** https://biralinesbuik.github.io/MAC-Site/
 
-MAÇ; manga, çizgi roman ve koleksiyon aksesuarları satan kurgusal bir mağazanın web sitesidir. Kocaeli Üniversitesi Web Tasarımı dersi dönem projesi olarak, hazır bir şablon üzerine geliştirildi.
+MAÇ; manga, çizgi roman ve koleksiyon aksesuarları satan kurgusal bir mağazanın web sitesidir.
 
-Sitede sunucu tarafında kod yok. Ürün ve duyuru verileri JavaScript dosyalarında, kullanıcıya ait veriler (sepet, favoriler, üyelik) ve yönetim panelinden eklenen içerikler ise tarayıcının `localStorage` alanında tutuluyor.
+Sitede sunucu tarafında kod yok. Ürün ve duyuru verileri JavaScript dosyalarında, kullanıcıya ait veriler (sepet, favoriler, üyelik) ve yönetim panelinden eklenen içerikler tarayıcıda `localStorage` alanında tutuluyor.
+
 
 
 ## Kullanılan Teknolojiler
@@ -27,23 +28,23 @@ Sitede sunucu tarafında kod yok. Ürün ve duyuru verileri JavaScript dosyalar�
 
 ```mermaid
 flowchart TD
-    G[Siteye giriş] --> K{Kim?}
-    K -->|Ziyaretçi| AS[Ana Sayfa]
-    K -->|Yönetici| AP[Yönetim Paneli<br/>giriş]
+    G["Siteye giriş"] --> K{"Kim?"}
+    K -->|Ziyaretçi| AS["Ana Sayfa"]
+    K -->|Yönetici| AP["Yönetim Paneli girişi"]
 
-    AS --> SL[Slider] --> UD[Ürün Detay]
-    AS --> UR[Ürünlerimiz<br/>filtre, arama, sıralama] --> UD
-    UD --> SP[Sepet] --> OD[Ödeme] --> SN[Sipariş onayı]
-    UD --> FV[Favoriler] --> SP
-    AS --> DY[Duyurular<br/>modal] --> TD[Tüm Duyurular]
-    AS --> UY[Giriş / Üye Ol]
-    AS --> BR[Birimlerimiz<br/>Kargo, Müşteri Hizmetleri,<br/>Etkinlik & Atölye]
-    AS --> KR[Hakkımızda,<br/>Misyon-Vizyon]
-    AS --> SM[Sayılarla MAÇ]
-    AS --> IL[İletişim<br/>harita + şikâyet formu]
+    AS --> SL["Slider"] --> UD["Ürün Detay"]
+    AS --> UR["Ürünlerimiz<br/>filtre, arama, sıralama"] --> UD
+    UD --> SP["Sepet"] --> OD["Ödeme"] --> SN["Sipariş onayı"]
+    UD --> FV["Favoriler"] --> SP
+    AS --> DY["Duyurular<br/>modal"] --> TUM["Tüm Duyurular"]
+    AS --> UY["Giriş / Üye Ol"]
+    AS --> BR["Birimlerimiz<br/>Kargo, Müşteri Hizmetleri,<br/>Etkinlik ve Atölye"]
+    AS --> KR["Hakkımızda, Misyon-Vizyon"]
+    AS --> SM["Sayılarla MAÇ"]
+    AS --> IL["İletişim<br/>harita ve şikâyet formu"]
 
-    AP --> UE[Ürün ekle / sil]
-    AP --> DE[Duyuru ekle / sil<br/>görsel, PDF, Word]
+    AP --> UE["Ürün ekle / sil"]
+    AP --> DE["Duyuru ekle / sil<br/>görsel, PDF, Word"]
     UE -.-> UR
     DE -.-> DY
 ```
