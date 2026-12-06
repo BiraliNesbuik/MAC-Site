@@ -1,11 +1,6 @@
-// ===== Yönetim Paneli =====
-// Sunucu olmadığı için admin'in eklediği ürün ve duyurular localStorage'a yazılır:
-//   mac_admin_urunler   → eklenen ürünler
-//   mac_admin_duyurular → eklenen duyurular
-// urun_veri.js ve duyuru_veri.js bu listeleri kendi listelerinin başına ekler,
-// bu yüzden eklenenler sitenin her yerinde kendiliğinden görünür.
+// Yönetim Paneli
 
-// Sabit yönetici hesabı (gerçek sitede bu kontrol sunucuda yapılır)
+// Sabit yönetici hesabı
 var ADMIN_KULLANICI = "admin";
 var ADMIN_SIFRE = "mac2026";
 
@@ -18,8 +13,7 @@ function adminListeOku(anahtar) {
     return JSON.parse(kayit);
 }
 
-// localStorage'ın tarayıcı başına ~5 MB sınırı var. Büyük dosyalar eklenince yazma
-// hata verir. try/catch ile bu hatayı yakalayıp kullanıcıya söylüyoruz.
+// localStorage'ın tarayıcı başına ~5 MB sınırı var
 function adminListeYaz(anahtar, liste) {
     try {
         localStorage.setItem(anahtar, JSON.stringify(liste));
@@ -33,18 +27,15 @@ function mesajGoster(kutuId, tur, metin) {
     document.getElementById(kutuId).innerHTML = '<div class="alert alert-' + tur + '">' + metin + '</div>';
 }
 
-// Bugünün tarihi "2026-12-05" biçiminde (duyuru verisindeki biçim)
+// Bugünün tarihi "2026-12-05" biçiminde
 function bugun() {
     var t = new Date();
-    var ay = ("0" + (t.getMonth() + 1)).slice(-2);   // 5 → "05" (getMonth 0'dan başlar)
+    var ay = ("0" + (t.getMonth() + 1)).slice(-2);
     var gun = ("0" + t.getDate()).slice(-2);
     return t.getFullYear() + "-" + ay + "-" + gun;
 }
 
 // ---------- Özet kartları ----------
-// urunler ve duyurular dizileri sayfa açılırken bir kez oluşuyor (admin'in eklediği kayıtlar
-// dahil). Panelde ekleme/silme yapılınca diziler değişmediği için sayıyı şöyle buluyoruz:
-// sitenin kendi kayıtları (sabit) + şu an panelde kayıtlı olanlar.
 var temelUrunSayisi = urunler.length - adminListeOku("mac_admin_urunler").length;
 var temelDuyuruSayisi = duyurular.length - adminListeOku("mac_admin_duyurular").length;
 
@@ -58,8 +49,6 @@ function ozetiYaz() {
 }
 
 // ---------- Giriş / çıkış ----------
-// sessionStorage: localStorage gibi ama sekme kapanınca silinir.
-// Yönetici girişinin tarayıcı kapanınca kendiliğinden düşmesi için bunu seçtik.
 function paneliGoster() {
     document.getElementById("admin-giris").classList.add("d-none");
     document.getElementById("admin-panel").classList.remove("d-none");
@@ -84,27 +73,22 @@ function adminCikis() {
 }
 
 // ---------- Dosya seçimi ----------
-// Sunucu olmadığı için dosyayı bir yere yükleyemiyoruz. Bunun yerine FileReader ile
-// dosyayı "data URL" denen uzun bir metne çeviriyoruz (data:image/jpeg;base64,...).
-// Bu metin <img src="..."> ya da <a href="..."> içine doğrudan yazılabiliyor.
-// Okuma işi biraz zaman aldığı için sonucu dosya seçilir seçilmez burada saklıyoruz,
-// "Ekle"ye basılınca hazır olsun.
-var secilenDosyalar = {};          // { "urun-gorsel": {ad, veri}, "duyuru-pdf": {ad, veri}, ... }
+var secilenDosyalar = {};
 
 function dosyaSecildi(input) {
     var dosya = input.files[0];
     secilenDosyalar[input.id] = null;
     if (dosya == undefined) {
-        return;                                          // seçim iptal edildi
+        return;
     }
-    if (dosya.size > 1024 * 1024) {                      // 1 MB
-        input.value = "";                                // seçimi temizle
+    if (dosya.size > 1024 * 1024) {
+        input.value = "";
         mesajGoster(input.form.getAttribute("data-mesaj"), "danger",
             "<strong>" + dosya.name + "</strong> 1 MB'tan büyük. Lütfen daha küçük bir dosya seç.");
         return;
     }
     var okuyucu = new FileReader();
-    okuyucu.onload = function () {                       // okuma bitince çalışır
+    okuyucu.onload = function () {
         secilenDosyalar[input.id] = { ad: dosya.name, veri: okuyucu.result };
     };
     okuyucu.readAsDataURL(dosya);
@@ -136,10 +120,9 @@ function urunEkle(olay) {
         gorsel = secilenDosyalar["urun-gorsel"].veri;
     }
 
-    // urun_veri.js'teki ürünlerle AYNI yapıda bir nesne kuruyoruz.
-    // Böylece Ürünlerimiz ve Ürün Detay sayfası onu tanır.
+    // urun_veri.js'teki ürünlerle AYNI yapıda bir nesne kuruyoruz
     var urun = {
-        id: "admin-" + Date.now(),          // benzersiz kimlik: o anın milisaniyesi
+        id: "admin-" + Date.now(),
         kategori: kategori,
         tur: tur,
         ad: ad,
@@ -159,13 +142,13 @@ function urunEkle(olay) {
     };
 
     var liste = adminListeOku("mac_admin_urunler");
-    liste.unshift(urun);                    // en yeni en başta
+    liste.unshift(urun);
     if (!adminListeYaz("mac_admin_urunler", liste)) {
         mesajGoster("urun-mesaj", "danger", "Kaydedilemedi: tarayıcı hafızası doldu. Daha küçük bir görsel dene ya da eski kayıtları sil.");
         return;
     }
 
-    olay.target.reset();                    // formu boşalt
+    olay.target.reset();
     secilenDosyalar["urun-gorsel"] = null;
     mesajGoster("urun-mesaj", "success",
         "<strong>" + ad + "</strong> eklendi. <a href=\"urun-detay.html?id=" + urun.id + "\">Ürün sayfasını gör</a>");
@@ -181,11 +164,11 @@ function duyuruEkle(olay) {
         id: "admin-" + Date.now(),
         tarih: bugun(),
         tur: document.getElementById("duyuru-tur").value,
-        gorsel: "",                         // boşsa sayfalar varsayılan görseli kullanır
+        gorsel: "",
         baslik: baslik,
         ozet: document.getElementById("duyuru-ozet").value.trim(),
         icerik: document.getElementById("duyuru-icerik").value.trim(),
-        pdf: secilenDosyalar["duyuru-pdf"] || null,     // seçilmediyse null
+        pdf: secilenDosyalar["duyuru-pdf"] || null,
         word: secilenDosyalar["duyuru-word"] || null
     };
     if (secilenDosyalar["duyuru-gorsel"]) {
@@ -251,7 +234,7 @@ function listeleriCiz() {
     document.getElementById("eklenen-duyurular").innerHTML = satirlar;
 }
 
-// Listeden kimliği verilen kaydı çıkarıp geri yazar (ürün ve duyuru için ortak)
+// Listeden kimliği verilen kaydı çıkarıp geri yazar
 function kayitSil(anahtar, id) {
     var liste = adminListeOku(anahtar);
     var yeniListe = [];
@@ -272,7 +255,7 @@ function duyuruSil(id) {
     kayitSil("mac_admin_duyurular", id);
 }
 
-// Sayfa açılınca: bu sekmede daha önce giriş yapılmışsa doğrudan paneli göster
+// Sayfa açılınca
 if (sessionStorage.getItem("mac_admin") == "evet") {
     paneliGoster();
 }

@@ -1,6 +1,4 @@
-// MAÇ'ın "veritabanı": sunucu olmadığı için veriyi bir JS dizisinde tutuyoruz.
-// index.html, duyurular.html ve admin.html bu listeyi okuyacak.
-// SIRALAMA KURALI: en yeni duyuru en üstte. Yeni duyuru eklerken listenin BAŞINA ekle.
+// MAÇ'ın "veritabanı"
 
 const duyurular = [
     {
@@ -50,9 +48,7 @@ const duyurular = [
     }
 ];
 
-// Admin panelinden eklenen duyurular listenin BAŞINA eklenir.
-// Admin her zaman bugünün tarihiyle eklediği için "yeniden eskiye" kuralı bozulmaz:
-// ana sayfa ilk 5'i, Duyurular sayfası hepsini aynı sırayla gösterir.
+// Admin panelinden eklenen duyurular listenin BAŞINA eklenir
 var adminDuyuruKaydi = localStorage.getItem("mac_admin_duyurular");
 if (adminDuyuruKaydi != null) {
     var adminDuyurulari = JSON.parse(adminDuyuruKaydi);
@@ -61,9 +57,7 @@ if (adminDuyuruKaydi != null) {
     }
 }
 
-// Duyurunun PDF / Word eki varsa modalda indirme butonu olarak göster.
-// d.pdf = { ad: "program.pdf", veri: "data:application/pdf;base64,..." }
-// "download" özelliği, tıklanınca dosyanın açılmak yerine bu adla indirilmesini sağlar.
+// Duyurunun PDF / Word eki varsa modalda indirme butonu olarak göster
 function ekleriYaz(d) {
     var html = "";
     if (d.pdf) {
@@ -82,6 +76,6 @@ function ekleriYaz(d) {
 
 // "2026-11-21" biçimindeki tarihi "21.11.2026" biçimine çevirir
 function tarihYaz(tarih) {
-    var parcalar = tarih.split("-");   // ["2026", "11", "21"]
+    var parcalar = tarih.split("-");
     return parcalar[2] + "." + parcalar[1] + "." + parcalar[0];
 }

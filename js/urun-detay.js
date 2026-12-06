@@ -1,12 +1,10 @@
-// ===== Ürün detay sayfası =====
-// Adresteki ?id= değerine göre ürünü urun_veri.js'ten bulur ve sayfayı doldurur.
-// Örnek: urun-detay.html?id=naruto-1
+// Ürün detay sayfası
 
 var urunId = new URLSearchParams(window.location.search).get("id");
 var urun = urunBul(urunId);
 
 if (urun == null) {
-    // Ürün bulunamadı: içeriği gizle, uyarı göster
+    // Ürün bulunamadı
     document.getElementById("detay-bolum").innerHTML =
         '<div class="text-center py-5"><h4 class="mb-3">Ürün bulunamadı</h4>' +
         '<a href="urunler.html" class="btn btn-primary py-2 px-4">Tüm Ürünler</a></div>';
@@ -14,15 +12,25 @@ if (urun == null) {
     // Sekme başlığı
     document.title = urun.ad + " | MAÇ";
 
-    // Görsel (dosya yoksa varsayılan görsel)
+    // Görsel
     var gorsel = document.getElementById("detay-gorsel");
     gorsel.src = urun.gorsel;
     gorsel.alt = urun.ad + " kapağı";
 
-    // Sağ taraf: ad, yıldızlar, fiyat, özet, bilgiler
+    // Ek görseller
+    if (urun.gorseller) {
+        for (var g = 0; g < urun.gorseller.length; g++) {
+            document.getElementById("detay-gorseller").innerHTML +=
+                '<div class="carousel-item"><img class="w-100 h-100" src="' + urun.gorseller[g] + '" alt="' + urun.ad + '"></div>';
+        }
+        document.getElementById("galeri-geri").classList.remove("d-none");
+        document.getElementById("galeri-ileri").classList.remove("d-none");
+    }
+
+    // Sağ taraf
     document.getElementById("detay-ad").innerHTML = urun.ad;
     document.getElementById("detay-yildiz").innerHTML = yildizlar(urun.puan);
-    // Puanı Türkçe yaz: 4.9 → "4,9" (henüz puanı olmayan ürünlerde "–")
+    // Puanı Türkçe yaz
     var puanYazisi = "–";
     if (urun.puan > 0) {
         puanYazisi = urun.puan.toFixed(1).replace(".", ",");
@@ -41,18 +49,18 @@ if (urun == null) {
     document.getElementById("detay-tur").innerHTML = urun.tur;
     document.getElementById("detay-yazar").innerHTML = urun.yazar;
 
-    // Butonlar hangi ürüne ait olduğunu bilsin (sepet ve favoriler bu bilgiyi kullanır)
+    // Butonlar hangi ürüne ait olduğunu bilsin
     document.getElementById("detay-sepet").setAttribute("data-sepet", urun.id);
     document.getElementById("detay-favori").setAttribute("data-urun", urun.id);
 
-    // Sekme 1: Açıklama
+    // Sekme 1
     var aciklama = "";
     for (var i = 0; i < urun.aciklama.length; i++) {
         aciklama += "<p>" + urun.aciklama[i] + "</p>";
     }
     document.getElementById("detay-aciklama").innerHTML = aciklama;
 
-    // Sekme 2: Bilgiler (özellikleri iki sütuna böl)
+    // Sekme 2
     var sol = "", sag = "", sira = 0;
     for (var ozellik in urun.ozellikler) {
         var satir = '<li class="list-group-item px-0"><strong>' + ozellik + ':</strong> ' + urun.ozellikler[ozellik] + '</li>';
@@ -62,7 +70,7 @@ if (urun == null) {
     document.getElementById("detay-ozellik-1").innerHTML = sol;
     document.getElementById("detay-ozellik-2").innerHTML = sag;
 
-    // Sekme 3: Yorumlar
+    // Sekme 3
     document.getElementById("yorum-sekme").innerHTML = "Yorumlar (" + urun.yorumlar.length + ")";
     var yorumlar = "";
     if (urun.yorumlar.length == 0) {
@@ -80,7 +88,7 @@ if (urun == null) {
     }
     document.getElementById("detay-yorumlar").innerHTML = yorumlar;
 
-    // Alttaki "Bunları da beğenebilirsin": aynı kategorideki diğer ürünler
+    // Alttaki "Bunları da beğenebilirsin"
     var benzer = "";
     for (var k = 0; k < urunler.length; k++) {
         if (urunler[k].kategori == urun.kategori && urunler[k].id != urun.id) {
@@ -96,7 +104,7 @@ function tarihYaz(tarih) {
     return p[2] + "." + p[1] + "." + p[0];
 }
 
-// Yorum formu: sunucu olmadığı için yorumu kaydetmiyoruz, sadece teşekkür ediyoruz
+// Yorum formu
 function yorumGonder(olay) {
     olay.preventDefault();
     bildirimGoster('<i class="fas fa-check text-primary mr-2"></i>Yorumun alındı, onaylandıktan sonra yayınlanacak');

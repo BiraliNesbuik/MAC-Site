@@ -90,7 +90,7 @@
     text-decoration: none;
 }
 
-/* 1. katman: bulanık arka plan */
+/* 1. katman: arka plan */
 .mac-slide-arka {
     position: absolute;
     top: 0;
@@ -358,4 +358,10 @@
     left: 20px;
     bottom: 20px;
     z-index: 1080;
+}
+
+/* Detay sayfası galerisi: görseller aynı oranda */
+#product-carousel img {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
 }

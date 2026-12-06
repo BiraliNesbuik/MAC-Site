@@ -1,6 +1,6 @@
-// ===== Ürünler sayfası: filtreleme, arama, sıralama =====
+// Ürünler sayfası
 
-// Adresteki notları oku: urunler.html?kategori=manga ya da urunler.html?ara=naruto
+// Adresteki notları oku
 var adres = new URLSearchParams(window.location.search);
 var secilenKategori = adres.get("kategori") || "hepsi";
 var secilenFiyat = "hepsi";
@@ -12,7 +12,7 @@ function fiyatUygunMu(fiyat, aralik) {
     if (aralik == "0-200") return fiyat < 200;
     if (aralik == "200-500") return fiyat >= 200 && fiyat < 500;
     if (aralik == "500+") return fiyat >= 500;
-    return true;   // "hepsi"
+    return true;
 }
 
 // Ürünleri seçilen filtrelere göre süzüp ekrana bas
@@ -32,7 +32,7 @@ function listele() {
         }
     }
 
-    // Sıralama: iki ürünün farkı negatifse ilki öne geçer
+    // Sıralama
     if (siralama == "fiyat-artan") {
         sonuc.sort(function (a, b) { return a.fiyat - b.fiyat; });
     } else if (siralama == "fiyat-azalan") {
@@ -52,7 +52,7 @@ function listele() {
     document.getElementById("urun-listesi").innerHTML = html;
     document.getElementById("sonuc-bilgi").innerHTML = sonuc.length + " ürün listeleniyor";
 
-    // Yeni çizilen kartlardaki kalpleri favorilere göre boya (favori.js)
+    // Yeni çizilen kartlardaki kalpleri favorilere göre boya
     if (typeof kalpleriBoya == "function") {
         kalpleriBoya();
     }
@@ -93,7 +93,7 @@ function sayilariYaz() {
     }
 }
 
-// Sayfa açılınca: adresteki kategoriyi işaretle, sayıları yaz, listele
+// Sayfa açılınca
 document.getElementById("kat-" + secilenKategori).checked = true;
 sayilariYaz();
 basligiGuncelle();

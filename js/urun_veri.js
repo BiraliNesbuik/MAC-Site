@@ -1,6 +1,4 @@
-// ===== MAÇ ürünleri =====
-// Ürünler, Ürün Detay (ve ileride Sepet, Favoriler) sayfaları ürün bilgisini buradan okur.
-// Bir ürünün fiyatını ya da açıklamasını değiştirmek için sadece bu dosyayı düzenlemek yeterli.
+// MAÇ ürünleri
 
 const kategoriAdlari = {
     "manga": "Manga",
@@ -19,6 +17,7 @@ const urunler = [
         eskiFiyat: 185,
         puan: 4.9,
         gorsel: "img/urunler/onepiece.jpg",
+        gorseller: ["img/urunler/onepiece-2.jpg"],
         ozet: "Monkey D. Luffy'nin korsanlar kralı olma hayaliyle denize açıldığı efsanevi serinin ilk cildi.",
         aciklama: [
             "Lastik gibi esneyen bir vücuda sahip Monkey D. Luffy, efsanevi hazine One Piece'i bulup korsanlar kralı olmaya kararlıdır. Bu ilk ciltte Luffy denize açılıyor, kılıç ustası Zoro ile tanışıyor ve Hasır Şapka tayfasının temelleri atılıyor.",
@@ -50,6 +49,7 @@ const urunler = [
         eskiFiyat: null,
         puan: 4.8,
         gorsel: "img/urunler/naruto.jpg",
+        gorseller: ["img/urunler/naruto-2.jpg"],
         ozet: "Köyünün dışladığı yaramaz ninja Naruto Uzumaki'nin Hokage olma yolculuğu başlıyor.",
         aciklama: [
             "Gizli Yaprak Köyü'nün en gürültülü ve en yaramaz ninjası Naruto Uzumaki, herkesin kendisini tanımasını ve bir gün köyün lideri Hokage olmayı hayal ediyor.",
@@ -80,6 +80,7 @@ const urunler = [
         eskiFiyat: null,
         puan: 4.7,
         gorsel: "img/urunler/chainsaw.jpg",
+        gorseller: ["img/urunler/chainsaw-2.jpg"],
         ozet: "Borç batağındaki Denji, şeytan köpeği Pochita ile birleşerek Testere Adam'a dönüşüyor.",
         aciklama: [
             "Babasından kalan borçları ödemek için şeytan avcılığı yapan Denji'nin tek dostu, testere şeytanı köpeği Pochita'dır. Bir ihanetin ardından ikisi birleşir ve Denji, Testere Adam olarak yeniden doğar.",
@@ -199,6 +200,7 @@ const urunler = [
         eskiFiyat: null,
         puan: 4.9,
         gorsel: "img/urunler/frieren.jpg",
+        gorseller: ["img/urunler/frieren-2.jpg"],
         ozet: "Kahramanlar iblis kralı yendikten sonra ne olur? Ölümsüze yakın büyücü Frieren, yoldaşlarının ardından yeni bir yolculuğa çıkıyor.",
         aciklama: [
             "On yıllık yolculuğun sonunda iblis kral yenilmiş, kahramanlar evlerine dönmüştür. Bin yılı aşkın ömrüyle elf büyücü Frieren için bu on yıl göz açıp kapayıncaya kadar geçmiştir; ama yoldaşları yaşlanıp birer birer veda ettikçe, onları ne kadar az tanıdığını fark eder.",
@@ -348,6 +350,7 @@ const urunler = [
         eskiFiyat: null,
         puan: 4.8,
         gorsel: "img/urunler/rezero.jpg",
+        gorseller: ["img/urunler/rezero-2.jpg"],
         ozet: "Başka bir dünyaya düşen Subaru'nun tek gücü ölünce zamanda geri dönmek. Kurtarmak istediklerini korumak için defalarca ölmesi gerekecek.",
         aciklama: [
             "Marketten dönerken kendini bir fantastik dünyada bulan Natsuki Subaru, gümüş saçlı gizemli bir kızla tanışır. Ancak bu dünyada ona verilen tek yetenek, öldüğünde belli bir ana geri dönmektir: Return by Death.",
@@ -557,19 +560,16 @@ const urunler = [
     }
 ];
 
-// Admin panelinden eklenen ürünler (localStorage'da durur) listenin BAŞINA eklenir.
-// Böylece Ürünlerimiz sayfasında en üstte görünür, Ürün Detay sayfası da onları
-// diğer ürünlerden farksız gösterir. Hiçbir sayfa kodu değişmeden çalışır.
 var adminUrunKaydi = localStorage.getItem("mac_admin_urunler");
 if (adminUrunKaydi != null) {
     var adminUrunleri = JSON.parse(adminUrunKaydi);
-    // Sondan başa gidip her birini başa koyuyoruz: böylece kendi sıraları korunur
+    // Sondan başa gidip her birini başa koyuyoruz
     for (var au = adminUrunleri.length - 1; au >= 0; au--) {
         urunler.unshift(adminUrunleri[au]);
     }
 }
 
-// Kimliği verilen ürünü bulur (ör. "naruto-1"). Bulamazsa null döner.
+// Kimliği verilen ürünü bulur (ör
 function urunBul(id) {
     for (var i = 0; i < urunler.length; i++) {
         if (urunler[i].id == id) {
@@ -584,7 +584,7 @@ function fiyatYaz(fiyat) {
     return fiyat.toLocaleString("tr-TR") + " TL";
 }
 
-// 4.5 -> ★★★★½ (şablonun yıldız ikonları)
+// 4.5 -> ★★★★½
 function yildizlar(puan) {
     var html = "";
     for (var i = 1; i <= 5; i++) {
@@ -599,8 +599,7 @@ function yildizlar(puan) {
     return html;
 }
 
-// Şablonun ürün kartı (ana sayfadaki kartların aynısı).
-// Görsel dosyası henüz yoksa varsayılan görsel gösterilir (onerror).
+// Şablonun ürün kartı
 function kartIci(u) {
     var eskiFiyat = "";
     if (u.eskiFiyat) {

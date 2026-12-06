@@ -1,20 +1,19 @@
-// ===== Ana sayfa: duyuru kartları ve modal =====
+// Ana sayfa
 
 // 1) Kartların konulacağı boş kutuyu bul
 var liste = document.getElementById("duyuru-listesi");
 
 // 2) En yeni 5 duyuru için birer kart oluştur
-//    (duyuru_veri.js yeniden eskiye sıralı olduğu için ilk 5 = en yeni 5)
 for (var i = 0; i < 5; i++) {
     var d = duyurular[i];
 
-    // Görseli olmayan duyuruda (ör. admin'den görselsiz eklenen) varsayılan görsel kullan
+    // Görseli olmayan duyuruda (ör
     var gorsel = d.gorsel;
     if (gorsel == undefined || gorsel == "") {
         gorsel = "img/duyurular/varsayilan.jpg";
     }
 
-    // Kart: Eshopper'ın "cat-item" (kategori kartı) bileşenini baz alıyor
+    // Kart
     liste.innerHTML +=
         '<div class="col-lg-4 col-md-6 mb-5">' +
             '<div class="cat-item mac-haber">' +
@@ -37,12 +36,10 @@ function duyuruAc(sira) {
     document.getElementById("duyuruModalIcerik").innerHTML = d.icerik;
     document.getElementById("duyuruModalEkler").innerHTML = ekleriYaz(d);
 }
-// 4) Yeni Gelenler: admin panelinden eklenen ürünler varsa en yeni 4 tanesini göster.
-//    Hiç ürün eklenmediyse bölüm gizli kalır (HTML'de d-none ile başlıyor).
-//    Kartı çizen kartIci() fonksiyonu urun_veri.js'te hazır, Ürünlerimiz sayfası da onu kullanıyor.
+// 4) Yeni Gelenler
 var yeniKayit = localStorage.getItem("mac_admin_urunler");
 if (yeniKayit != null) {
-    var yeniUrunler = JSON.parse(yeniKayit);          // admin en yenisini başa ekliyor
+    var yeniUrunler = JSON.parse(yeniKayit);
     var yeniKutu = document.getElementById("yeni-urunler");
     for (var y = 0; y < yeniUrunler.length && y < 4; y++) {
         yeniKutu.innerHTML += '<div class="col-lg-3 col-6 pb-1">' + kartIci(yeniUrunler[y]) + '</div>';

@@ -1,19 +1,17 @@
-// ===== Tüm Duyurular sayfası: bütün duyurular, yeniden eskiye =====
-// duyuru_veri.js zaten yeniden eskiye sıralı. O yüzden listeyi baştan sona
-// gezmemiz yeterli, ayrıca sıralama yapmıyoruz.
+// Tüm Duyurular sayfası
 
 var liste = document.getElementById("tum-duyurular");
 
 for (var i = 0; i < duyurular.length; i++) {
     var d = duyurular[i];
 
-    // Görseli olmayan duyuruda varsayılan görsel (ana sayfadaki kuralın aynısı)
+    // Görseli olmayan duyuruda varsayılan görsel
     var gorsel = d.gorsel;
     if (gorsel == undefined || gorsel == "") {
         gorsel = "img/duyurular/varsayilan.jpg";
     }
 
-    // Bir satır: solda görsel, sağda yazı. Aralarında sadece ince bir çizgi var, kutu yok.
+    // Bir satır
     liste.innerHTML +=
         '<div class="row align-items-center pb-4 mb-4 border-bottom">' +
             '<div class="col-md-4 mb-3 mb-md-0">' +
@@ -30,7 +28,7 @@ for (var i = 0; i < duyurular.length; i++) {
         '</div>';
 }
 
-// Modalı seçilen duyurunun bilgisiyle doldur (ana sayfadakiyle aynı fonksiyon)
+// Modalı seçilen duyurunun bilgisiyle doldur
 function duyuruAc(sira) {
     var d = duyurular[sira];
     document.getElementById("duyuruModalBaslik").innerHTML = d.baslik;

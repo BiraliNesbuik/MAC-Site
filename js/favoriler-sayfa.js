@@ -1,4 +1,4 @@
-// ===== Favoriler sayfası: favori listesini tablo olarak çizer =====
+// Favoriler sayfası
 
 function favorileriCiz() {
     var liste = favorileriOku();

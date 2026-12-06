@@ -1,19 +1,17 @@
-// ===== Favoriler: kalp butonları, topbar sayacı ve bildirim =====
-// Bu dosya BÜTÜN sayfalarda yüklenir (topbar'daki sayaç her sayfada var).
-// Sunucu olmadığı için favori listesi tarayıcının hafızasında (localStorage) tutulur.
+// Favoriler
 
-// Favori listesini tarayıcının hafızasından oku (ör. ["one-piece-1", "naruto-1"])
+// Favori listesini tarayıcının hafızasından oku (ör
 function favorileriOku() {
     var kayit = localStorage.getItem(kisiAnahtari("mac_favoriler"));
     if (kayit == null) {
-        return [];                       // daha önce hiç favori eklenmemiş
+        return [];
     }
-    return JSON.parse(kayit);            // metni tekrar diziye çevir
+    return JSON.parse(kayit);
 }
 
 // Favori listesini tarayıcının hafızasına yaz
 function favorileriYaz(liste) {
-    localStorage.setItem(kisiAnahtari("mac_favoriler"), JSON.stringify(liste));   // diziyi metne çevirip sakla
+    localStorage.setItem(kisiAnahtari("mac_favoriler"), JSON.stringify(liste));
 }
 
 // Topbar'daki kalbin yanındaki sayıyı güncelle
@@ -21,7 +19,7 @@ function favoriSayaciGuncelle() {
     document.getElementById("favori-sayac").innerHTML = favorileriOku().length;
 }
 
-// Sayfadaki bütün kalpleri boya: favorideyse dolu (fas), değilse boş (far)
+// Sayfadaki bütün kalpleri boya
 function kalpleriBoya() {
     var liste = favorileriOku();
     var butonlar = document.querySelectorAll(".mac-favori-btn, .mac-favori-detay");
@@ -36,23 +34,23 @@ function kalpleriBoya() {
     }
 }
 
-// Ekranın altında kısa bir bildirim göster (Bootstrap'in "toast" bileşeni)
+// Ekranın altında kısa bir bildirim göster
 function bildirimGoster(metin) {
     document.getElementById("bildirim-metin").innerHTML = metin;
     $("#bildirim").toast("show");
 }
 
-// Bir kalbe tıklanınca: favoride değilse ekle, favorideyse çıkar
+// Bir kalbe tıklanınca
 function favoriDegistir(buton) {
     var urun = buton.getAttribute("data-urun");
     var liste = favorileriOku();
-    var sira = liste.indexOf(urun);       // listede yoksa -1 döner
+    var sira = liste.indexOf(urun);
 
     if (sira == -1) {
-        liste.push(urun);                 // sona ekle
+        liste.push(urun);
         bildirimGoster('<i class="fas fa-heart text-primary mr-2"></i>Favorilere eklendi');
     } else {
-        liste.splice(sira, 1);            // o sıradaki 1 elemanı sil
+        liste.splice(sira, 1);
         bildirimGoster('<i class="far fa-heart mr-2"></i>Favorilerden çıkarıldı');
     }
 
@@ -61,6 +59,6 @@ function favoriDegistir(buton) {
     favoriSayaciGuncelle();
 }
 
-// Sayfa açılınca: kalpleri ve sayacı hafızadaki listeye göre ayarla
+// Sayfa açılınca
 kalpleriBoya();
 favoriSayaciGuncelle();

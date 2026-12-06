@@ -1,28 +1,25 @@
-// ===== Sayılarla MAÇ: 3 grafik (Chart.js) =====
-// Her grafik için aynı kalıp: new Chart(tuval, { type: tür, data: veriler, options: ayarlar })
-// Biz sadece verileri ve rengi veriyoruz; eksenleri, ölçeği ve fareyle üstüne
-// gelince çıkan kutucuğu (tooltip) Chart.js kendisi çiziyor.
+// Sayılarla MAÇ
 
-// Bütün grafiklerde sitenin yazı tipi kullanılsın (yoksa Chart.js kendi fontunu kullanır)
+// Bütün grafiklerde sitenin yazı tipi kullanılsın
 Chart.defaults.font.family = "Poppins";
-Chart.defaults.color = "#6c757d";               // eksen yazıları gri, veriden sönük dursun
+Chart.defaults.color = "#6c757d";
 
-var kirmizi = "#E4002B";                         // MAÇ kırmızısı (style.scss'teki $primary)
+var kirmizi = "#E4002B";
 
-// Tek seri olduğu için lejanta (legend) gerek yok: grafiğin başlığı neyi gösterdiğini söylüyor
+// Tek seri olduğu için lejanta (legend) gerek yok
 var ortakAyarlar = {
     plugins: { legend: { display: false } },
     scales: { y: { beginAtZero: true } }
 };
 
-// 1) Yıllara göre sipariş: zaman içinde büyüme → sütun grafik
+// 1) Yıllara göre sipariş
 new Chart(document.getElementById("grafik-siparis"), {
     type: "bar",
     data: {
         labels: ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
         datasets: [{
             label: "Sipariş",
-            data: [900, 2100, 3600, 5400, 7300, 8900, 10400, 9400],   // toplamı 48.000
+            data: [900, 2100, 3600, 5400, 7300, 8900, 10400, 9400],
             backgroundColor: kirmizi,
             borderRadius: 4
         }]
@@ -30,26 +27,26 @@ new Chart(document.getElementById("grafik-siparis"), {
     options: ortakAyarlar
 });
 
-// 2) Kategorilere göre satış payı: 3 kategoriyi karşılaştırma → yatay sütun
+// 2) Kategorilere göre satış payı
 new Chart(document.getElementById("grafik-kategori"), {
     type: "bar",
     data: {
         labels: ["Manga", "Çizgi Roman", "Aksesuar"],
         datasets: [{
             label: "Satış payı (%)",
-            data: [58, 27, 15],                                       // toplamı 100
+            data: [58, 27, 15],
             backgroundColor: kirmizi,
             borderRadius: 4
         }]
     },
     options: {
-        indexAxis: "y",                                               // sütunlar yatay olsun
+        indexAxis: "y",
         plugins: { legend: { display: false } },
         scales: { x: { beginAtZero: true, max: 100 } }
     }
 });
 
-// 3) 2026 etkinlik katılımcıları: aylara göre değişim → çizgi grafik
+// 3) 2026 etkinlik katılımcıları
 new Chart(document.getElementById("grafik-etkinlik"), {
     type: "line",
     data: {

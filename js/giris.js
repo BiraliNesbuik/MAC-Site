@@ -1,14 +1,12 @@
-// ===== Giriş Yap / Üye Ol sayfası =====
+// Giriş Yap / Üye Ol sayfası
 
 // Formun üstündeki mesaj kutusuna Bootstrap alert'i yaz
-// tur: "success" (yeşil) ya da "danger" (kırmızı)
 function mesajGoster(tur, metin) {
     document.getElementById("giris-mesaj").innerHTML =
         '<div class="alert alert-' + tur + '">' + metin + '</div>';
 }
 
-// E-postayı küçük harfe çevirip boşlukları atıyoruz:
-// "Emir@Mail.com " ile "emir@mail.com" aynı kişi sayılsın.
+// E-postayı küçük harfe çevirip boşlukları atıyoruz
 function epostaDuzelt(eposta) {
     return eposta.trim().toLowerCase();
 }
@@ -21,30 +19,28 @@ function girisiTamamla(ad, soyad, eposta) {
     location.href = "index.html";
 }
 
-// Giriş yapmadan sepete/favoriye eklenenler kaybolmasın: hesaba taşı.
-// (Gerçek sitelerde de böyle: misafirken sepete atıp sonra giriş yaparsın, sepet seninle gelir.)
-// Bu fonksiyon çağrıldığında aktif üye artık yazılı, yani sepetiOku() ÜYENİN sepetini okur.
+// Giriş yapmadan sepete/favoriye eklenenler kaybolmasın
 function misafirVerileriniAktar() {
-    var kayit = localStorage.getItem("mac_sepet");          // misafir sepeti
+    var kayit = localStorage.getItem("mac_sepet");
     if (kayit != null) {
         var misafirSepeti = JSON.parse(kayit);
-        var sepet = sepetiOku();                             // üyenin sepeti
-        for (var id in misafirSepeti) {                      // nesnedeki her ürün kimliğini gez
+        var sepet = sepetiOku();
+        for (var id in misafirSepeti) {
             if (sepet[id] == undefined) {
                 sepet[id] = 0;
             }
-            sepet[id] = sepet[id] + misafirSepeti[id];       // aynı ürün varsa adetleri topla
+            sepet[id] = sepet[id] + misafirSepeti[id];
         }
         sepetiYaz(sepet);
         localStorage.removeItem("mac_sepet");
     }
 
-    kayit = localStorage.getItem("mac_favoriler");          // misafir favorileri
+    kayit = localStorage.getItem("mac_favoriler");
     if (kayit != null) {
         var misafirFavorileri = JSON.parse(kayit);
-        var favoriler = favorileriOku();                     // üyenin favorileri
+        var favoriler = favorileriOku();
         for (var i = 0; i < misafirFavorileri.length; i++) {
-            if (favoriler.indexOf(misafirFavorileri[i]) == -1) {   // zaten yoksa ekle
+            if (favoriler.indexOf(misafirFavorileri[i]) == -1) {
                 favoriler.push(misafirFavorileri[i]);
             }
         }
@@ -54,7 +50,7 @@ function misafirVerileriniAktar() {
 }
 
 function girisYap(olay) {
-    olay.preventDefault();              // form sayfayı yenilemesin
+    olay.preventDefault();
     var eposta = epostaDuzelt(document.getElementById("giris-eposta").value);
     var sifre = document.getElementById("giris-sifre").value;
 
@@ -66,9 +62,7 @@ function girisYap(olay) {
             return;
         }
     }
-    // Döngü bitti ve eşleşen yoksa buraya düşer.
-    // "E-posta yok" ya da "şifre yanlış" diye ayırmıyoruz: gerçek siteler de ayırmaz,
-    // yoksa kötü niyetli biri hangi e-postaların üye olduğunu öğrenebilir.
+    // Döngü bitti ve eşleşen yoksa buraya düşer
     mesajGoster("danger", "E-posta ya da şifre hatalı.");
 }
 
@@ -80,8 +74,6 @@ function uyeOl(olay) {
     var sifre = document.getElementById("uye-sifre").value;
     var sifre2 = document.getElementById("uye-sifre2").value;
 
-    // Boş alan, e-posta biçimi ve en az 6 karakter kontrolünü HTML (required,
-    // type="email", minlength) zaten yapıyor. JS sadece HTML'in yapamadığını kontrol ediyor:
     if (sifre.trim().length < 6) {
         mesajGoster("danger", "Şifre en az 6 karakter olmalı (boşluklar sayılmaz).");
         return;

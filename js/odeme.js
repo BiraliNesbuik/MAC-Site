@@ -1,6 +1,4 @@
-// ===== Ödeme sayfası: sipariş özetini çizer, siparişi "tamamlar" =====
-// Sunucu ve gerçek ödeme altyapısı olmadığı için sipariş kaydedilmez:
-// form doğrulanır, sepet boşaltılır ve bir onay mesajı gösterilir.
+// Ödeme sayfası
 
 function ozetiCiz() {
     var h = sepetHesapla();
@@ -8,7 +6,7 @@ function ozetiCiz() {
     for (var i = 0; i < h.satirlar.length; i++) {
         var s = h.satirlar[i];
         if (s.adet == 0) {
-            continue;                   // sepette 0 adet bırakılan ürün siparişe girmez
+            continue;
         }
         html += '<div class="d-flex justify-content-between">' +
             '<p>' + s.urun.ad + ' × ' + s.adet + '</p>' +
@@ -29,14 +27,14 @@ function ozetiCiz() {
     }
 }
 
-// "Siparişi Tamamla": form geçerliyse (bütün zorunlu alanlar doluysa) burası çalışır
+// "Siparişi Tamamla"
 function siparisVer(olay) {
     olay.preventDefault();
     if (sepetHesapla().araToplam == 0) {
         bildirimGoster("Sepetin boş, önce ürün eklemelisin");
         return;
     }
-    var siparisNo = "MAC-" + Math.floor(100000 + Math.random() * 900000);   // 6 haneli rastgele numara
+    var siparisNo = "MAC-" + Math.floor(100000 + Math.random() * 900000);
     var ad = document.getElementById("fatura-ad").value;
 
     // Sepeti ve kuponu temizle
@@ -44,7 +42,7 @@ function siparisVer(olay) {
     localStorage.removeItem("mac_kupon");
     sepetSayaciGuncelle();
 
-    // Formun yerine onay mesajı (Bootstrap'in alert bileşeni)
+    // Formun yerine onay mesajı
     document.getElementById("odeme-alani").innerHTML =
         '<div class="col-12">' +
             '<div class="alert alert-success p-5 text-center">' +
@@ -60,7 +58,6 @@ function siparisVer(olay) {
 
 ozetiCiz();
 
-// Giriş yapılmışsa fatura bilgilerindeki ad, soyad ve e-postayı kendiliğinden doldur
 var girisliUye = aktifUye();
 if (girisliUye != null) {
     document.getElementById("fatura-ad").value = girisliUye.ad;

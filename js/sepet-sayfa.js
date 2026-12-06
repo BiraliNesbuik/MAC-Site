@@ -1,4 +1,4 @@
-// ===== Sepet sayfası: tabloyu ve özeti çizer =====
+// Sepet sayfası
 
 function sepetiCiz() {
     var h = sepetHesapla();
@@ -42,8 +42,8 @@ function sepetiCiz() {
     var odemeBtn = document.getElementById("odeme-btn");
     if (h.araToplam == 0) {
         odemeBtn.classList.add("disabled");
-        odemeBtn.setAttribute("tabindex", "-1");          // Tab tuşu üstüne gelmesin
-        odemeBtn.setAttribute("aria-disabled", "true");   // ekran okuyuculara "kapalı" desin
+        odemeBtn.setAttribute("tabindex", "-1");
+        odemeBtn.setAttribute("aria-disabled", "true");
     } else {
         odemeBtn.classList.remove("disabled");
         odemeBtn.removeAttribute("tabindex");
@@ -56,7 +56,7 @@ function adetDegistir(id, fark) {
     var sepet = sepetiOku();
     sepet[id] += fark;
     if (sepet[id] < 0) {
-        sepet[id] = 0;              // 0'ın altına inmesin. Ürün sadece X butonuyla silinir.
+        sepet[id] = 0;
     }
     sepetiYaz(sepet);
     sepetSayaciGuncelle();
@@ -76,8 +76,7 @@ function sepettenCikar(id) {
 // Kupon formu
 function kuponUygula(olay) {
     olay.preventDefault();
-    // toUpperCase: "hosgeldin" yazılsa da "HOSGELDIN" olsun.
-    // (Türkçe büyütme "HOSGELDİN" yapardı ve kupon bulunamazdı.)
+    // toUpperCase
     var kod = document.getElementById("kupon-kodu").value.trim().toUpperCase();
     var mesaj = document.getElementById("kupon-mesaj");
 
